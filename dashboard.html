@@ -187,19 +187,19 @@
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
             <span class="text-xs">Home</span>
         </button>
-        <button id="nav-awards-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-400">
+        <button id="nav-awards-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-300">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.76 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.76a5.44 5.44 0 00-1.5 2.78c0 5.46 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"></path></svg>
             <span class="text-xs">Awards</span>
         </button>
-         <button id="nav-savings-hub-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-400">
+         <button id="nav-savings-hub-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-300">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0c1.657 0 3-.895 3-2s-1.343-2-3-2-3-.895-3-2 1.343-2 3-2m9 4a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             <span class="text-xs">Savings</span>
         </button>
-         <button id="split-bill-btn-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-400">
+         <button id="split-bill-btn-mobile" class="nav-btn flex flex-col items-center p-2 text-gray-300">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             <span class="text-xs">Split Bill</span>
         </button>
-        <button id="add-expense-btn-mobile" class="flex flex-col items-center p-2 text-gray-400">
+        <button id="add-expense-btn-mobile" class="flex flex-col items-center p-2 text-gray-300">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
             <span class="text-xs">Add Expense</span>
         </button>
@@ -456,22 +456,19 @@
             allViews.forEach(view => view.classList.add('hidden'));
             document.getElementById(`${viewId}-view`).classList.remove('hidden');
             
+            // Deactivate all nav buttons
             Object.values(navButtons).flat().forEach(btn => {
                 btn.classList.remove('active', 'text-white');
                 btn.classList.add('text-gray-300');
             });
 
-            // Handle nav button clicks
+            // Activate the correct view buttons
             if (navButtons[viewId]) {
                 navButtons[viewId].forEach(btn => {
                     btn.classList.add('active', 'text-white');
                     btn.classList.remove('text-gray-300');
                 });
             }
-
-            // Handle modal button clicks
-            if (viewId === 'categories') { openCategoriesModal(); return; }
-            if (viewId === 'split-bill') { openSplitBillModal(); return; }
             
             headerTitle.textContent = viewId.charAt(0).toUpperCase() + viewId.slice(1).replace('-', ' ');
             currentView = viewId;
@@ -480,11 +477,16 @@
             if (viewId === 'awards') renderAwardsPage();
         }
         
+        // --- Navigation Event Listeners ---
+        
+        // View switchers
         navButtons['dashboard'].forEach(btn => btn.addEventListener('click', () => showView('dashboard')));
         navButtons['awards'].forEach(btn => btn.addEventListener('click', () => showView('awards')));
         navButtons['savings-hub'].forEach(btn => btn.addEventListener('click', () => showView('savings-hub')));
-        navButtons['categories'].forEach(btn => btn.addEventListener('click', () => showView('categories')));
-        navButtons['split-bill'].forEach(btn => btn.addEventListener('click', () => showView('split-bill')));
+
+        // Modal openers (These do not switch the main view)
+        navButtons['categories'].forEach(btn => btn.addEventListener('click', openCategoriesModal));
+        navButtons['split-bill'].forEach(btn => btn.addEventListener('click', openSplitBillModal));
 
         // --- Data Listeners ---
         function listenForExpenses(userId) {
@@ -736,20 +738,16 @@
         cancelBudgetBtn.addEventListener('click', closeBudgetModal);
         
         const openCategoriesModal = () => categoriesModal.classList.remove('hidden');
-        const closeCategoriesModal = () => {
-             categoriesModal.classList.add('hidden');
-             if(currentView === 'categories') showView('dashboard'); // Return to dash if modal was the main view
-        }
+        const closeCategoriesModal = () => categoriesModal.classList.add('hidden');
+        navButtons['categories'].forEach(btn => btn.addEventListener('click', openCategoriesModal));
         closeCategoriesBtn.addEventListener('click', closeCategoriesModal);
         
         const openSplitBillModal = () => {
             splitBillForm.reset(); splitResult.classList.add('hidden');
             splitBillModal.classList.remove('hidden');
         }
-        const closeSplitBillModal = () => {
-            splitBillModal.classList.add('hidden');
-            if(currentView === 'split-bill') showView('dashboard'); // Return to dash if modal was the main view
-        }
+        const closeSplitBillModal = () => splitBillModal.classList.add('hidden');
+        navButtons['split-bill'].forEach(btn => btn.addEventListener('click', openSplitBillModal));
         closeSplitBillBtn.addEventListener('click', closeSplitBillModal);
 
         expenseForm.addEventListener('submit', async (e) => {
